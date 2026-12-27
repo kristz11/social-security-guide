@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тест знаний — Кибер-памятка</title>
+  <meta name="description" content="Проверьте свои знания по защите аккаунтов в социальных сетях. 12 вопросов с автопроверкой и пояснениями.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .test-intro {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
+    }
+    .test-intro h3 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+    }
+    .test-intro ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .test-intro li {
+      margin-bottom: 8px;
+      color: #000;
+    }
+    .question-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .question-number {
+      display: inline-block;
+      background: var(--primary);
+      color: #000;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: .9rem;
+      margin-bottom: 12px;
+      border: 1px solid var(--border-strong);
+    }
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #000;
+      margin: 0 0 20px;
+      line-height: 1.4;
+    }
+    .options {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--page);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }
+    .option:hover {
+      background: var(--primary);
+      border-color: var(--border-strong);
+    }
+    .option input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: #db2777;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .option label {
+      flex: 1;
+      color: #000;
+      font-size: .98rem;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+    .option.correct {
+      background: #d4edda;
+      border-color: #28a745;
+    }
+    .option.incorrect {
+      background: #f8d7da;
+      border-color: #dc3545;
+    }
+    .option.disabled {
+      pointer-events: none;
+    }
+    .explanation {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 18px;
+      background: var(--primary);
+      border-left: 4px solid var(--border-strong);
+      border-radius: 8px;
+      color: #000;
+      font-size: .95rem;
+      line-height: 1.5;
+    }
+    .explanation.show {
+      display: block;
+      animation: fadeUp .3s ease;
+    }
+    .explanation strong {
+      color: #db2777;
+    }
+    .submit-btn {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      margin: 32px auto;
+      padding: 16px 32px;
+      background: var(--accent);
+      color: #000;
+      border: 2px solid var(--border-strong);
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s, transform .15s;
+    }
+    .submit-btn:hover {
+      background: var(--primary);
+      transform: translateY(-2px);
+    }
+    .submit-btn:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+    .result-block {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
+    }
+    .result-block.show {
+      display: block;
+      animation: fadeUp .5s ease;
+    }
+    .result-score {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #000;
+      margin: 0 0 12px;
+    }
+    .result-message {
+      font-size: 1.2rem;
+      color: #000;
+      margin: 0 0 20px;
+    }
+    .result-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .result-stat {
+      background: var(--primary);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+    }
+    .result-stat .number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #000;
+      margin: 0;
+    }
+    .result-stat .label {
+      font-size: .9rem;
+      color: #000;
+      margin: 4px 0 0;
+    }
+    .restart-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 24px;
+      background: var(--primary);
+      color: #000;
+      border: 2px solid var(--border-strong);
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .restart-btn:hover {
+      background: var(--primary-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">🌞 Памятка по безопасности в сети</a>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="burger">☰ Меню</label>
+
+      <nav class="nav">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="how-to.html">Как пользоваться</a></li>
+          <li><a href="basics.html">Основы</a></li>
+          <li><a href="vk.html">ВКонтакте</a></li>
+          <li><a href="telegram.html">Telegram</a></li>
+          <li><a href="ok.html">Одноклассники</a></li>
+          <li><a href="email-gosuslugi.html">Почта и Госуслуги</a></li>
+          <li><a href="checklists.html">Чек-листы</a></li>
+          <li><a href="test.html" class="active">Тест</a></li>
+          <li><a href="infographic.html">Инфографика</a></li>
+          <li><a href="glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+        <span class="hero-badge">📝 Проверка знаний</span>
+        <h1>Тест знаний</h1>
+        <p class="lead">
+          Проверьте, насколько хорошо вы усвоили материал о защите аккаунтов.
+          12 вопросов с автопроверкой и пояснениями к каждому ответу.
+          На выполнение уйдёт 5–7 минут.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="test-intro">
+          <h3>📋 Правила прохождения теста</h3>
+          <ul>
+            <li>В каждом вопросе только <strong>один правильный ответ</strong>.</li>
+            <li>Выберите вариант и нажмите «Проверить ответы» внизу страницы.</li>
+            <li>После проверки правильные ответы подсветятся зелёным, неправильные - красным.</li>
+            <li>К каждому вопросу добавлено пояснение - почему этот ответ верный.</li>
+            <li>В конце вы увидите итоговый результат и оценку.</li>
+            <li>Можно пройти тест заново, нажав кнопку «Пройти ещё раз».</li>
+          </ul>
+        </div>
+
+        <form id="test-form">
+
+          <div class="question-block" data-question="1">
+            <span class="question-number">Вопрос 1 из 12</span>
+            <p class="question-text">Что такое двухфакторная аутентификация (2FA)?</p>
+            <ul class="options">
+              <li class="option">
+                <input type="radio" name="q1" id="q1-a" value="a">
+                <label for="q1-a">Дополнительный пароль, который нужно запомнить</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q1" id="q1-b" value="b">
+                <label for="q1-b">Второй шаг проверки при входе помимо пароля (код из СМС, приложения или облачный пароль)</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q1" id="q1-c" value="c">
+                <label for="q1-c">Программа для защиты от вирусов</label>
+              </li>
+            </ul>
+            <div class="explanation">
+              <strong>Правильный ответ: B.</strong> Двухфакторная аутентификация добавляет второй барьер: даже если мошенник узнает ваш пароль, без второго фактора (код из СМС, приложения-аутентификатора или облачного пароля) он не войдёт в аккаунт.
+            </div>
+          </div>
+
+          <div class="question-block" data-question="2">
+            <span class="question-number">Вопрос 2 из 12</span>
+            <p class="question-text">Где безопасно вводить пароль от аккаунта?</p>
+            <ul class="options">
+              <li class="option">
+                <input type="radio" name="q2" id="q2-a" value="a">
+                <label for="q2-a">На любом сайте, который выглядит как настоящий</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q2" id="q2-b" value="b">
+                <label for="q2-b">Только в официальном приложении или вручную набрав адрес сайта в браузере</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q2" id="q2-c" value="c">
+                <label for="q2-c">По ссылке из письма или сообщения</label>
+              </li>
+            </ul>
+            <div class="explanation">
+              <strong>Правильный ответ: B.</strong> Вводите пароль только в официальном приложении или вручную набрав адрес сайта. Никогда не переходите по ссылкам из писем и сообщений — это может быть фишинг.
+            </div>
+          </div>
+
+          <div class="question-block" data-question="3">
+            <span class="question-number">Вопрос 3 из 12</span>
+            <p class="question-text">Вам пришла СМС с кодом, которого вы не запрашивали. Что делать?</p>
+            <ul class="options">
+              <li class="option">
+                <input type="radio" name="q3" id="q3-a" value="a">
+                <label for="q3-a">Сообщить код «поддержке», которая его запросила</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q3" id="q3-b" value="b">
+                <label for="q3-b">Игнорировать СМС и никому не сообщать код</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q3" id="q3-c" value="c">
+                <label for="q3-c">Переслать код другу для проверки</label>
+              </li>
+            </ul>
+            <div class="explanation">
+              <strong>Правильный ответ: B.</strong> Никому не сообщайте коды из СМС, даже если кто-то представляется «поддержкой». Настоящая поддержка никогда не запрашивает коды. Если код пришёл без вашего запроса — возможно, кто-то пытается войти в ваш аккаунт.
+            </div>
+          </div>
+
+          <div class="question-block" data-question="4">
+            <span class="question-number">Вопрос 4 из 12</span>
+            <p class="question-text">Какой пароль считается надёжным?</p>
+            <ul class="options">
+              <li class="option">
+                <input type="radio" name="q4" id="q4-a" value="a">
+                <label for="q4-a">Дата рождения: 15051990</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q4" id="q4-b" value="b">
+                <label for="q4-b">Простое слово: password</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q4" id="q4-c" value="c">
+                <label for="q4-c">Длинная фраза с разными символами: Кот_В_Шляпе_42!</label>
+              </li>
+            </ul>
+            <div class="explanation">
+              <strong>Правильный ответ: C.</strong> Надёжный пароль содержит минимум 12 символов, смесь букв разного регистра, цифр и знаков. Длинные фразы легче запомнить, но сложно подобрать.
+            </div>
+          </div>
+
+          <div class="question-block" data-question="5">
+            <span class="question-number">Вопрос 5 из 12</span>
+            <p class="question-text">Что такое фишинг?</p>
+            <ul class="options">
+              <li class="option">
+                <input type="radio" name="q5" id="q5-a" value="a">
+                <label for="q5-a">Поддельный сайт или сообщение, которое притворяется настоящим, чтобы украсть ваши данные</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q5" id="q5-b" value="b">
+                <label for="q5-b">Программа для защиты от вирусов</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q5" id="q5-c" value="c">
+                <label for="q5-c">Способ восстановления пароля</label>
+              </li>
+            </ul>
+            <div class="explanation">
+              <strong>Правильный ответ: A.</strong> Фишинг — это мошенническая схема, при которой злоумышленники создают поддельные сайты или сообщения, похожие на настоящие, чтобы украсть ваши пароли, коды или данные карты.
+            </div>
+          </div>
+
+          <div class="question-block" data-question="6">
+            <span class="question-number">Вопрос 6 из 12</span>
+            <p class="question-text">Можно ли сообщить код из СМС «сотруднику поддержки»?</p>
+            <ul class="options">
+              <li class="option">
+                <input type="radio" name="q6" id="q6-a" value="a">
+                <label for="q6-a">Да, если он представился сотрудником и назвал ваше имя</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q6" id="q6-b" value="b">
+                <label for="q6-b">Нет, настоящая поддержка никогда не запрашивает коды</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q6" id="q6-c" value="c">
+                <label for="q6-c">Только если код одноразовый</label>
+              </li>
+            </ul>
+            <div class="explanation">
+              <strong>Правильный ответ: B.</strong> Настоящая поддержка сервиса никогда не запрашивает коды из СМС или облачные пароли. Если кто-то просит код — это мошенник.
+            </div>
+          </div>
+
+          <div class="question-block" data-question="7">
+            <span class="question-number">Вопрос 7 из 12</span>
+            <p class="question-text">Что показывают активные сеансы в настройках аккаунта?</p>
+            <ul class="options">
+              <li class="option">
+                <input type="radio" name="q7" id="q7-a" value="a">
+                <label for="q7-a">Список друзей, которые сейчас онлайн</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q7" id="q7-b" value="b">
+                <label for="q7-b">Устройства и города, с которых выполнен вход в аккаунт</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q7" id="q7-c" value="c">
+                <label for="q7-c">Историю ваших сообщений</label>
+              </li>
+            </ul>
+            <div class="explanation">
+              <strong>Правильный ответ: B.</strong> Активные сеансы показывают устройства, браузеры и города, откуда выполнен вход. Если видите незнакомое устройство — завершите сеанс и смените пароль.
+            </div>
+          </div>
+
+          <div class="question-block" data-question="8">
+            <span class="question-number">Вопрос 8 из 12</span>
+            <p class="question-text">Зачем нужен облачный пароль в Telegram?</p>
+            <ul class="options">
+              <li class="option">
+                <input type="radio" name="q8" id="q8-a" value="a">
+                <label for="q8-a">Для хранения файлов в облаке</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q8" id="q8-b" value="b">
+                <label for="q8-b">Дополнительная защита: спрашивается при входе с нового устройства помимо кода из СМС</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q8" id="q8-c" value="c">
+                <label for="q8-c">Для оплаты премиум-подписки</label>
+              </li>
+            </ul>
+            <div class="explanation">
+              <strong>Правильный ответ: B.</strong> Облачный пароль (двухэтапная аутентификация) — это дополнительный барьер. Даже если мошенник перехватит код из СМС, без облачного пароля он не войдёт в аккаунт.
+            </div>
+          </div>
+
+          <div class="question-block" data-question="9">
+            <span class="question-number">Вопрос 9 из 12</span>
+            <p class="question-text">Первые действия при угоне аккаунта?</p>
+            <ul class="options">
+              <li class="option">
+                <input type="radio" name="q9" id="q9-a" value="a">
+                <label for="q9-a">Написать пост о взломе и ждать</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q9" id="q9-b" value="b">
+                <label for="q9-b">Сменить пароль, проверить и завершить все сеансы, написать в поддержку</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q9" id="q9-c" value="c">
+                <label for="q9-c">Удалить аккаунт и создать новый</label>
+              </li>
+            </ul>
+            <div class="explanation">
+              <strong>Правильный ответ: B.</strong> Немедленно смените пароль, завершите все активные сеансы (это выбросит мошенника из аккаунта), включите 2FA, если не был включён, и напишите в поддержку сервиса.
+            </div>
+          </div>
+
+          <div class="question-block" data-question="10">
+            <span class="question-number">Вопрос 10 из 12</span>
+            <p class="question-text">Откуда безопасно устанавливать приложения?</p>
+            <ul class="options">
+              <li class="option">
+                <input type="radio" name="q10" id="q10-a" value="a">
+                <label for="q10-a">Только из официальных магазинов (App Store, Google Play, RuStore)</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q10" id="q10-b" value="b">
+                <label for="q10-b">С любого сайта, где есть кнопка «Скачать»</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q10" id="q10-c" value="c">
+                <label for="q10-c">Из сообщений в мессенджерах</label>
+              </li>
+            </ul>
+            <div class="explanation">
+              <strong>Правильный ответ: A.</strong> Устанавливайте приложения только из официальных магазинов. Они проходят модерацию и проверку на вирусы. Приложения со сторонних сайтов могут содержать вредоносный код.
+            </div>
+          </div>
+
+          <div class="question-block" data-question="11">
+            <span class="question-number">Вопрос 11 из 12</span>
+            <p class="question-text">Что делать, если ссылка в сообщении выглядит странно?</p>
+            <ul class="options">
+              <li class="option">
+                <input type="radio" name="q11" id="q11-a" value="a">
+                <label for="q11-a">Перейти по ссылке и проверить</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q11" id="q11-b" value="b">
+                <label for="q11-b">Не переходить, открыть сайт вручную в браузере</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q11" id="q11-c" value="c">
+                <label for="q11-c">Переслать ссылку другу для проверки</label>
+              </li>
+            </ul>
+            <div class="explanation">
+              <strong>Правильный ответ: B.</strong> Если ссылка выглядит подозрительно (странный домен, опечатки в адресе), не переходите по ней. Откройте сайт вручную, набрав адрес в браузере, или через официальное приложение.
+            </div>
+          </div>
+
+          <div class="question-block" data-question="12">
+            <span class="question-number">Вопрос 12 из 12</span>
+            <p class="question-text">Зачем нужны резервные коды при настройке 2FA?</p>
+            <ul class="options">
+              <li class="option">
+                <input type="radio" name="q12" id="q12-a" value="a">
+                <label for="q12-a">Для входа, если потеряли телефон или не можете получить СМС</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q12" id="q12-b" value="b">
+                <label for="q12-b">Для передачи друзьям</label>
+              </li>
+              <li class="option">
+                <input type="radio" name="q12" id="q12-c" value="c">
+                <label for="q12-c">Для оплаты услуг</label>
+              </li>
+            </ul>
+            <div class="explanation">
+              <strong>Правильный ответ: A.</strong> Резервные коды — это одноразовые коды, которые позволяют войти в аккаунт, если вы потеряли телефон или не можете получить СМС. Сохраните их в надёжном месте!
+            </div>
+          </div>
+
+          <button type="button" class="submit-btn" id="submit-test">Проверить ответы</button>
+
+        </form>
+
+        <div class="result-block" id="result-block">
+          <h2>🎯 Ваш результат</h2>
+          <div class="result-score" id="result-score">0 из 12</div>
+          <p class="result-message" id="result-message"></p>
+          <div class="result-details">
+            <div class="result-stat">
+              <p class="number" id="correct-count">0</p>
+              <p class="label">Правильных</p>
+            </div>
+            <div class="result-stat">
+              <p class="number" id="incorrect-count">0</p>
+              <p class="label">Неправильных</p>
+            </div>
+            <div class="result-stat">
+              <p class="number" id="percent-score">0%</p>
+              <p class="label">Точность</p>
+            </div>
+          </div>
+          <button type="button" class="restart-btn" id="restart-test">Пройти ещё раз</button>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container center">
+        <h2>Что дальше?</h2>
+        <p style="max-width: 700px; margin: 0 auto 28px; font-size: 1.1rem;">
+          Если набрали 10 из 12 и больше - отлично, вы усвоили материал!
+          Если меньше - вернитесь к нужному разделу и перечитайте.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="checklists.html">✅ К чек-листам</a>
+          <a class="btn btn-secondary" href="infographic.html">🖼 Инфографика</a>
+          <a class="btn btn-secondary" href="index.html">← На главную</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>О проекте</h4>
+        <p>
+          Учебный проект «Сайт-памятка по защите аккаунтов в социальных сетях».
+          2026 год.
+        </p>
+      </div>
+      <div>
+        <h4>Источники</h4>
+        <ul>
+          <li>Справочный центр ВКонтакте</li>
+          <li>Telegram FAQ</li>
+          <li>Справочный центр Одноклассников</li>
+          <li>Материалы «Лаборатории Касперского»</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <ul>
+          <li><a href="basics.html">Основы безопасности</a></li>
+          <li><a href="checklists.html">Чек-листы</a></li>
+          <li><a href="test.html">Тест знаний</a></li>
+          <li><a href="infographic.html">Инфографика</a></li>
+          <li><a href="glossary.html">Словарь терминов</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© 2026 «Памятка по безопасности в сети». Информация носит рекомендательный характер.</p>
+  </footer>
+
+  <a href="#" class="to-top" title="Наверх" aria-label="Прокрутить наверх">↑</a>
+
+  <script>
+    // Правильные ответы
+    const correctAnswers = {
+      q1: 'b',
+      q2: 'b',
+      q3: 'b',
+      q4: 'c',
+      q5: 'a',
+      q6: 'b',
+      q7: 'b',
+      q8: 'b',
+      q9: 'b',
+      q10: 'a',
+      q11: 'b',
+      q12: 'a'
+    };
+
+    // Обработчик кнопки "Проверить ответы"
+    document.getElementById('submit-test').addEventListener('click', function() {
+      let correct = 0;
+      let total = Object.keys(correctAnswers).length;
+      let answered = 0;
+
+      // Проверяем каждый вопрос
+      for (let question in correctAnswers) {
+        const selected = document.querySelector(`input[name="${question}"]:checked`);
+        const questionBlock = document.querySelector(`[data-question="${question.replace('q', '')}"]`);
+        const options = questionBlock.querySelectorAll('.option');
+        const explanation = questionBlock.querySelector('.explanation');
+
+        // Отключаем все варианты
+        options.forEach(option => {
+          option.classList.add('disabled');
+          const input = option.querySelector('input');
+          input.disabled = true;
+        });
+
+        if (selected) {
+          answered++;
+          const selectedValue = selected.value;
+          const selectedOption = selected.closest('.option');
+
+          if (selectedValue === correctAnswers[question]) {
+            // Правильный ответ
+            correct++;
+            selectedOption.classList.add('correct');
+          } else {
+            // Неправильный ответ
+            selectedOption.classList.add('incorrect');
+            // Подсвечиваем правильный
+            const correctInput = questionBlock.querySelector(`input[value="${correctAnswers[question]}"]`);
+            if (correctInput) {
+              correctInput.closest('.option').classList.add('correct');
+            }
+          }
+        } else {
+          // Не ответили — подсвечиваем правильный
+          const correctInput = questionBlock.querySelector(`input[value="${correctAnswers[question]}"]`);
+          if (correctInput) {
+            correctInput.closest('.option').classList.add('correct');
+          }
+        }
+
+        // Показываем пояснение
+        if (explanation) {
+          explanation.classList.add('show');
+        }
+      }
+
+      // Показываем результат
+      const incorrect = answered - correct;
+      const percent = Math.round((correct / total) * 100);
+      const resultBlock = document.getElementById('result-block');
+      const resultScore = document.getElementById('result-score');
+      const resultMessage = document.getElementById('result-message');
+      const correctCount = document.getElementById('correct-count');
+      const incorrectCount = document.getElementById('incorrect-count');
+      const percentScore = document.getElementById('percent-score');
+
+      resultScore.textContent = `${correct} из ${total}`;
+      correctCount.textContent = correct;
+      incorrectCount.textContent = total - correct;
+      percentScore.textContent = percent + '%';
+
+      // Сообщение в зависимости от результата
+      if (percent >= 90) {
+        resultMessage.textContent = '🎉 Отлично! Вы прекрасно разбираетесь в защите аккаунтов!';
+      } else if (percent >= 70) {
+        resultMessage.textContent = '👍 Хороший результат! Но есть что повторить.';
+      } else if (percent >= 50) {
+        resultMessage.textContent = '📚 Неплохо, но рекомендуем перечитать разделы сайта.';
+      } else {
+        resultMessage.textContent = '⚠️ Стоит внимательнее изучить материал. Вернитесь к разделам и попробуйте снова.';
+      }
+
+      resultBlock.classList.add('show');
+
+      // Скрываем кнопку проверки
+      this.style.display = 'none';
+
+      // Прокрутка к результату
+      resultBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Обработчик кнопки "Пройти ещё раз"
+    document.getElementById('restart-test').addEventListener('click', function() {
+      // Сбрасываем все ответы
+      document.querySelectorAll('input[type="radio"]').forEach(input => {
+        input.checked = false;
+        input.disabled = false;
+      });
+
+      // Убираем подсветку
+      document.querySelectorAll('.option').forEach(option => {
+        option.classList.remove('correct', 'incorrect', 'disabled');
+      });
+
+      // Скрываем пояснения
+      document.querySelectorAll('.explanation').forEach(exp => {
+        exp.classList.remove('show');
+      });
+
+      // Скрываем результат
+      document.getElementById('result-block').classList.remove('show');
+
+      // Показываем кнопку проверки
+      document.getElementById('submit-test').style.display = 'block';
+
+      // Прокрутка наверх
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+
+</body>
+</html>

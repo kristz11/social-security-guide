@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Словарь терминов — Кибер-памятка</title>
+  <meta name="description" content="Простые объяснения ключевых терминов цифровой безопасности: 2FA, фишинг, сессия, резервные коды, облачный пароль и другие.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .glossary-intro {
+      max-width: 800px;
+      margin: 0 auto 32px;
+      text-align: center;
+      font-size: 1.05rem;
+      color: #000;
+    }
+    .glossary-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+    .term-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: transform .15s, box-shadow .15s, border-color .15s;
+    }
+    .term-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-strong);
+    }
+    .term-letter {
+      display: inline-block;
+      background: var(--primary);
+      color: #000;
+      font-weight: 800;
+      font-size: .85rem;
+      padding: 4px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border-strong);
+    }
+    .term-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #000;
+      margin: 0 0 10px;
+      line-height: 1.3;
+    }
+    .term-title code {
+      background: var(--bg-alt);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: "Consolas", "Monaco", monospace;
+      border: 1px solid var(--border);
+    }
+    .term-definition {
+      color: #000;
+      font-size: .95rem;
+      line-height: 1.55;
+      margin: 0;
+    }
+    .term-example {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--bg-alt);
+      border-left: 3px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: .88rem;
+      color: #000;
+    }
+    .term-example strong {
+      color: #db2777;
+    }
+    .letter-anchor {
+      scroll-margin-top: 80px;
+    }
+    .letter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 32px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+    .letter-nav a {
+      display: inline-block;
+      width: 36px;
+      height: 36px;
+      line-height: 36px;
+      text-align: center;
+      background: var(--primary);
+      color: #000;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      transition: background .15s, transform .15s;
+    }
+    .letter-nav a:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">🌞 Памятка по безопасности в сети</a>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="burger">☰ Меню</label>
+
+      <nav class="nav">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="how-to.html">Как пользоваться</a></li>
+          <li><a href="basics.html">Основы</a></li>
+          <li><a href="vk.html">ВКонтакте</a></li>
+          <li><a href="telegram.html">Telegram</a></li>
+          <li><a href="ok.html">Одноклассники</a></li>
+          <li><a href="email-gosuslugi.html">Почта и Госуслуги</a></li>
+          <li><a href="checklists.html">Чек-листы</a></li>
+          <li><a href="test.html">Тест</a></li>
+          <li><a href="infographic.html">Инфографика</a></li>
+          <li><a href="glossary.html" class="active">Словарь</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+        <span class="hero-badge">📖 Справочник</span>
+        <h1>Словарь терминов</h1>
+        <p class="lead">
+          Простые объяснения ключевых понятий цифровой безопасности.
+          Если встретили незнакомое слово на сайте - вернитесь сюда
+          и найдёте ответ «человеческим языком», без сложных формулировок.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="letter-nav" aria-label="Навигация по буквам">
+          <a href="#letter-a">А</a>
+          <a href="#letter-b">Б</a>
+          <a href="#letter-v">В</a>
+          <a href="#letter-d">Д</a>
+          <a href="#letter-z">З</a>
+          <a href="#letter-k">К</a>
+          <a href="#letter-o">О</a>
+          <a href="#letter-p">П</a>
+          <a href="#letter-r">Р</a>
+          <a href="#letter-s">С</a>
+          <a href="#letter-t">Т</a>
+          <a href="#letter-u">У</a>
+          <a href="#letter-f">Ф</a>
+          <a href="#letter-c">Ц</a>
+          <a href="#letter-e">Э</a>
+        </div>
+
+        <p class="glossary-intro">
+          Всего в словаре <strong>18 терминов</strong>. Каждый термин -
+          это понятие, которое встречается в инструкциях по защите аккаунтов.
+          Если вы уже знаете термин - просто прокрутите дальше.
+        </p>
+
+        <div class="glossary-grid">
+
+          <!-- А -->
+          <div id="letter-a" class="letter-anchor"></div>
+
+          <article class="term-card">
+            <span class="term-letter">А</span>
+            <h3 class="term-title">Аккаунт</h3>
+            <p class="term-definition">
+              Ваша учётная запись в сервисе: профиль с логином, паролем и настройками.
+              Аккаунт есть в каждой соцсети, почте, мессенджере и на Госуслугах.
+            </p>
+            <div class="term-example">
+              <strong>Пример:</strong> «Мой аккаунт ВКонтакте» = моя страница ВКонтакте со всеми настройками.
+            </div>
+          </article>
+
+          <article class="term-card">
+            <span class="term-letter">А</span>
+            <h3 class="term-title">Активный сеанс</h3>
+            <p class="term-definition">
+              Устройство (телефон, компьютер, планшет), с которого вы вошли в аккаунт
+              и ещё не вышли. Список активных сеансов показывает, кто сейчас имеет
+              доступ к вашему профилю.
+            </p>
+            <div class="term-example">
+              <strong>Пример:</strong> В настройках Telegram раздел «Устройства» показывает все активные сеансы.
+            </div>
+          </article>
+
+          <!-- Б -->
+          <div id="letter-b" class="letter-anchor"></div>
+
+          <article class="term-card">
+            <span class="term-letter">Б</span>
+            <h3 class="term-title">Биометрия</h3>
+            <p class="term-definition">
+              Вход в приложение по отпечатку пальца или лицу (Face ID / Touch ID).
+              Удобная замена паролю - но защищает только от тех, кто взял ваш телефон в руки.
+            </p>
+            <div class="term-example">
+              <strong>Пример:</strong> В Telegram можно включить вход по Face ID - приложение спросит лицо при каждом открытии.
+            </div>
+          </article>
+
+          <!-- В -->
+          <div id="letter-v" class="letter-anchor"></div>
+
+          <article class="term-card">
+            <span class="term-letter">В</span>
+            <h3 class="term-title">Взлом (угон аккаунта)</h3>
+            <p class="term-definition">
+              Ситуация, когда посторонний получил доступ к вашему аккаунту без вашего ведома.
+              Чаще всего происходит из-за слабого пароля, фишинга или украденного кода из СМС.
+            </p>
+            <div class="term-example">
+              <strong>Признаки:</strong> незнакомые сообщения от вашего имени, изменённый пароль, новые устройства в списке сеансов.
+            </div>
+          </article>
+
+          <!-- Д -->
+          <div id="letter-d" class="letter-anchor"></div>
+
+          <article class="term-card">
+            <span class="term-letter">Д</span>
+            <h3 class="term-title">Двухфакторная аутентификация (2FA)</h3>
+            <p class="term-definition">
+              Дополнительный шаг проверки при входе помимо пароля. Даже если мошенник узнает
+              ваш пароль, без второго фактора он не войдёт в аккаунт.
+            </p>
+            <div class="term-example">
+              <strong>Виды 2FA:</strong> код из СМС, код из приложения-аутентификатора, облачный пароль, биометрия.
+            </div>
+          </article>
+
+          <article class="term-card">
+            <span class="term-letter">Д</span>
+            <h3 class="term-title">Двухэтапная аутентификация</h3>
+            <p class="term-definition">
+              То же, что и 2FA, но термин чаще используется в Telegram. Означает
+              включение облачного пароля - постоянного пароля, который спрашивается
+              при входе с нового устройства.
+            </p>
+            <div class="term-example">
+              <strong>В Telegram:</strong> Настройки → Конфиденциальность → Двухэтапная аутентификация.
+            </div>
+          </article>
+
+          <!-- З -->
+          <div id="letter-z" class="letter-anchor"></div>
+
+          <article class="term-card">
+            <span class="term-letter">З</span>
+            <h3 class="term-title">Завершить сеанс</h3>
+            <p class="term-definition">
+              Действие в настройках безопасности, которое «выкидывает» устройство из аккаунта.
+              Используйте, если видите незнакомое устройство в списке активных сеансов.
+            </p>
+            <div class="term-example">
+              <strong>Когда делать:</strong> после входа с чужого компьютера, при подозрении на взлом, раз в 1–2 месяца для профилактики.
+            </div>
+          </article>
+
+          <!-- К -->
+          <div id="letter-k" class="letter-anchor"></div>
+
+          <article class="term-card">
+            <span class="term-letter">К</span>
+            <h3 class="term-title">Код-блокировка</h3>
+            <p class="term-definition">
+              Пароль или биометрия, которые спрашивает приложение при каждом открытии.
+              Защищает переписку, если телефон попал в чужие руки.
+            </p>
+            <div class="term-example">
+              <strong>В Telegram:</strong> Настройки → Конфиденциальность → Код-пароль.
+            </div>
+          </article>
+
+          <!-- О -->
+          <div id="letter-o" class="letter-anchor"></div>
+
+          <article class="term-card">
+            <span class="term-letter">О</span>
+            <h3 class="term-title">Облачный пароль</h3>
+            <p class="term-definition">
+              Постоянный пароль, который задаётся один раз и спрашивается при входе
+              в аккаунт с нового устройства. Используется в Telegram и некоторых других сервисах.
+              Не путать с обычным паролем от аккаунта.
+            </p>
+            <div class="term-example">
+              <strong>Важно:</strong> при настройке облачного пароля обязательно сохраните резервные коды - без них доступ не восстановить.
+            </div>
+          </article>
+
+          <!-- П -->
+          <div id="letter-p" class="letter-anchor"></div>
+
+          <article class="term-card">
+            <span class="term-letter">П</span>
+            <h3 class="term-title">Приватность</h3>
+            <p class="term-definition">
+              Настройки, которые определяют, кто видит вашу информацию: записи, фото,
+              номер телефона, список друзей. Чем строже настройки приватности —
+              тем меньше посторонних имеют доступ к вашим данным.
+            </p>
+            <div class="term-example">
+              <strong>Рекомендация:</strong> установите «Только друзья» для записей, фото и личной информации.
+            </div>
+          </article>
+
+          <article class="term-card">
+            <span class="term-letter">П</span>
+            <h3 class="term-title">Приложение-аутентификатор</h3>
+            <p class="term-definition">
+              Программа, которая генерирует одноразовые коды для входа (обычно каждые 30 секунд).
+              Надёжнее СМС, потому что код не перехватить через сеть.
+            </p>
+            <div class="term-example">
+              <strong>Популярные:</strong> Google Authenticator, Яндекс.Ключ, Microsoft Authenticator.
+            </div>
+          </article>
+
+          <!-- Р -->
+          <div id="letter-r" class="letter-anchor"></div>
+
+          <article class="term-card">
+            <span class="term-letter">Р</span>
+            <h3 class="term-title">Резервные коды</h3>
+            <p class="term-definition">
+              Набор одноразовых кодов, которые сервис выдаёт при включении 2FA.
+              Нужны, если вы потеряли телефон или не можете получить СМС.
+              Каждый код работает один раз.
+            </p>
+            <div class="term-example">
+              <strong>Где хранить:</strong> в заметках телефона, в «Избранном» Telegram, распечатать и положить в надёжное место.
+            </div>
+          </article>
+
+          <!-- С -->
+          <div id="letter-s" class="letter-anchor"></div>
+
+          <article class="term-card">
+            <span class="term-letter">С</span>
+            <h3 class="term-title">Сессия</h3>
+            <p class="term-definition">
+              Период времени, в течение которого вы остаётесь вошли в аккаунт
+              на конкретном устройстве. «Завершить сессию» = выйти из аккаунта на этом устройстве.
+            </p>
+            <div class="term-example">
+              <strong>Синоним:</strong> активный сеанс.
+            </div>
+          </article>
+
+          <article class="term-card">
+            <span class="term-letter">С</span>
+            <h3 class="term-title">Социальная инженерия</h3>
+            <p class="term-definition">
+              Метод мошенничества, при котором злоумышленник manipulates человека,
+              чтобы тот сам отдал пароль, код или деньги. Не требует технических навыков -
+              только умение обманывать.
+            </p>
+            <div class="term-example">
+              <strong>Пример:</strong> «Привет, это я с нового номера, срочно переведи 5000 рублей!» - классическая социальная инженерия.
+            </div>
+          </article>
+
+          <article class="term-card">
+            <span class="term-letter">С</span>
+            <h3 class="term-title">Спам</h3>
+            <p class="term-definition">
+              Массовая рассылка нежелательных сообщений: реклама, фишинговые ссылки,
+              приглашения в «выгодные проекты». Часто приходит от взломанных аккаунтов друзей.
+            </p>
+            <div class="term-example">
+              <strong>Защита:</strong> ограничьте, кто может писать вам личные сообщения (только друзья).
+            </div>
+          </article>
+
+          <!-- Т -->
+          <div id="letter-t" class="letter-anchor"></div>
+
+          <article class="term-card">
+            <span class="term-letter">Т</span>
+            <h3 class="term-title">Фишинг</h3>
+            <p class="term-definition">
+              Поддельный сайт или сообщение, которое притворяется настоящим,
+              чтобы украсть ваш пароль, код или данные карты. Название происходит
+              от английского «fishing» - рыбалка (мошенники «ловят» жертв).
+            </p>
+            <div class="term-example">
+              <strong>Признаки:</strong> странный адрес сайта (vk-login.ru вместо vk.com), срочность в сообщении, просьба ввести пароль.
+            </div>
+          </article>
+
+          <!-- У -->
+          <div id="letter-u" class="letter-anchor"></div>
+
+          <article class="term-card">
+            <span class="term-letter">У</span>
+            <h3 class="term-title">Угон аккаунта</h3>
+            <p class="term-definition">
+              См. «Взлом». Синоним - когда посторонний получил полный контроль
+              над вашим профилем: сменил пароль, выбросил вас из аккаунта
+              и пишет от вашего имени.
+            </p>
+            <div class="term-example">
+              <strong>Первые действия:</strong> сменить пароль через восстановление, завершить все сеансы, написать в поддержку.
+            </div>
+          </article>
+
+          <!-- Ф -->
+          <div id="letter-f" class="letter-anchor"></div>
+
+          <article class="term-card">
+            <span class="term-letter">Ф</span>
+            <h3 class="term-title">Face ID / Touch ID</h3>
+            <p class="term-definition">
+              Технологии биометрической защиты на устройствах Apple (и аналогах на Android):
+              вход по лицу или отпечатку пальца. Удобно, но не заменяет 2FA.
+            </p>
+            <div class="term-example">
+              <strong>Где использовать:</strong> для блокировки приложения (Telegram, банк), но не как единственный фактор защиты.
+            </div>
+          </article>
+
+          <!-- Ц -->
+          <div id="letter-c" class="letter-anchor"></div>
+
+          <article class="term-card">
+            <span class="term-letter">Ц</span>
+            <h3 class="term-title">Цифровая гигиена</h3>
+            <p class="term-definition">
+              Набор привычек, которые помогают держать аккаунты в безопасности:
+              уникальные пароли, включённый 2FA, регулярная проверка сеансов,
+              осторожность со ссылками и кодами из СМС.
+            </p>
+            <div class="term-example">
+              <strong>Как спорт:</strong> разовая настройка не спасёт - нужны регулярные «проверки» раз в 1–2 месяца.
+            </div>
+          </article>
+
+          <!-- Э -->
+          <div id="letter-e" class="letter-anchor"></div>
+
+          <article class="term-card">
+            <span class="term-letter">Э</span>
+            <h3 class="term-title">Электронная почта (email)</h3>
+            <p class="term-definition">
+              Ваш ящик для писем в интернете (Яндекс.Почта, Mail.ru, Gmail).
+              Это «мастер-ключ»: через почту восстанавливаются пароли от всех остальных сервисов.
+              Поэтому защита почты - приоритет №1.
+            </p>
+            <div class="term-example">
+              <strong>Правило:</strong> пароль от почты должен быть уникальным и надёжнее, чем от соцсетей.
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="disclaimer">
+          ⚠️ <strong>Напоминание:</strong> все термины в словаре описаны
+          в контексте защиты <strong>собственного</strong> аккаунта.
+          Мы не публикуем инструкции по взлому, обходу защит или получению
+          доступа к чужим страницам.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container center">
+        <h2>Что дальше?</h2>
+        <p style="max-width: 700px; margin: 0 auto 28px; font-size: 1.1rem;">
+          Теперь вы знаете все ключевые термины. Осталось узнать больше о проекте
+          или вернуться на главную.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="about.html">ℹ️ О проекте</a>
+          <a class="btn btn-secondary" href="index.html">← На главную</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>О проекте</h4>
+        <p>
+          Учебный проект «Сайт-памятка по защите аккаунтов в социальных сетях».
+          2026 год.
+        </p>
+      </div>
+      <div>
+        <h4>Источники</h4>
+        <ul>
+          <li>Справочный центр ВКонтакте</li>
+          <li>Telegram FAQ</li>
+          <li>Справочный центр Одноклассников</li>
+          <li>Материалы «Лаборатории Касперского»</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <ul>
+          <li><a href="basics.html">Основы безопасности</a></li>
+          <li><a href="checklists.html">Чек-листы</a></li>
+          <li><a href="test.html">Тест знаний</a></li>
+          <li><a href="infographic.html">Инфографика</a></li>
+          <li><a href="glossary.html">Словарь терминов</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© 2026 «Памятка по безопасности в сети». Информация носит рекомендательный характер.</p>
+  </footer>
+
+  <a href="#" class="to-top" title="Наверх" aria-label="Прокрутить наверх">↑</a>
+
+</body>
+</html>

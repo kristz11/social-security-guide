@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Как пользоваться сайтом — Кибер-памятка</title>
+  <meta name="description" content="Пошаговая инструкция: как за один вечер защитить свои аккаунты ВКонтакте, Telegram и Одноклассников с помощью сайта Кибер-памятка.">
+  <link rel="stylesheet" href="style.css">
+<style>
+  .steps > li {
+    counter-increment: step;
+  }
+  .steps > li::before {
+    content: counter(step);
+  }
+  .steps li ul {
+    list-style: disc;
+    padding-left: 24px;
+    margin: 12px 0 0;
+  }
+  .steps li ul li {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 6px 0;
+    counter-increment: none; 
+  }
+  .steps li ul li::before {
+    display: none; 
+  }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">🌞 Памятка по безопасности в сети</a>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="burger">☰ Меню</label>
+
+      <nav class="nav">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="how-to.html" class="active">Как пользоваться</a></li>
+          <li><a href="basics.html">Основы</a></li>
+          <li><a href="vk.html">ВКонтакте</a></li>
+          <li><a href="telegram.html">Telegram</a></li>
+          <li><a href="ok.html">Одноклассники</a></li>
+          <li><a href="email-gosuslugi.html">Почта и Госуслуги</a></li>
+          <li><a href="checklists.html">Чек-листы</a></li>
+          <li><a href="test.html">Тест</a></li>
+          <li><a href="infographic.html">Инфографика</a></li>
+          <li><a href="glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+        <span class="hero-badge">📘 Инструкция</span>
+        <h1>Как пользоваться сайтом</h1>
+        <p class="lead">
+          Этот сайт создан так, чтобы за один вечер вы могли закрыть свои аккаунты от взлома,
+          мошенников и утечек данных. Ниже - 4 простых шага, которые приведут вас от «ничего не знаю»
+          к «мой профиль защищён».
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>4 шага к защищённому аккаунту</h2>
+
+        <ol class="steps">
+          <li>
+            <h3>📚 Шаг 1. Изучите основы</h3>
+            <p>
+              Откройте раздел <a href="basics.html"><strong>«Основы безопасности»</strong></a> -
+              это 5–7 минут чтения. Вы узнаете, что такое надёжный пароль, двухфакторная аутентификация (2FA),
+              фишинг и активные сеансы. Эти понятия встречаются во всех дальнейших инструкциях,
+              поэтому без них будет сложнее.
+            </p>
+          </li>
+
+          <li>
+            <h3>⚙️ Шаг 2. Настройте свои соцсети</h3>
+            <p>
+              Выберите страницу нужной платформы и пройдите по ней пошагово, держа под рукой телефон или ноутбук:
+            </p>
+            <ul>
+              <li><a href="vk.html">💙 ВКонтакте</a> - приватность, 2FA, контроль сеансов</li>
+              <li><a href="telegram.html">✈️ Telegram</a> - облачный пароль, скрытие номера</li>
+              <li><a href="ok.html">🟠 Одноклассники</a> - защита входа и профиля</li>
+              <li><a href="email-gosuslugi.html">📮 Почта и Госуслуги</a> - главный ключ ко всем сервисам</li>
+            </ul>
+            <p>
+            </p>
+          </li>
+
+          <li>
+            <h3>✅ Шаг 3. Отметьте прогресс в чек-листах</h3>
+            <p>
+              Перейдите в раздел <a href="checklists.html"><strong>«Интерактивные чек-листы»</strong></a>.
+              Там собраны списки действий по каждой соцсети. Ставьте галочки напротив выполненных пунктов -
+              сайт <strong>запомнит ваш прогресс</strong> даже после закрытия вкладки (используется
+              технология localStorage в браузере). Так вы точно ничего не пропустите.
+            </p>
+          </li>
+
+          <li>
+            <h3>📝 Шаг 4. Пройдите тест знаний</h3>
+            <p>
+              Откройте <a href="test.html"><strong>«Тест знаний»</strong></a> - 12 вопросов
+              с автопроверкой и пояснениями к каждому ответу. Тест займёт 5–7 минут.
+              Если наберёте 10 из 12 и больше - значит, вы усвоили материал и готовы
+              противостоять типичным угрозам. Если меньше - вернитесь к нужному разделу
+              и перечитайте.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <h2>Полезные советы</h2>
+        <div class="cards-3">
+          <article class="card">
+            <h3>📱 Откройте сайт с телефона</h3>
+            <p>
+              Все инструкции удобнее выполнять, держа телефон в руке.
+              Сайт адаптирован под мобильные устройства - меню сворачивается в кнопку «☰ Меню».
+            </p>
+          </article>
+          <article class="card">
+            <h3>🔖 Сохраните страницу</h3>
+            <p>
+              Добавьте сайт в закладки браузера или отправьте ссылку себе в «Избранное» Telegram.
+              Настройки соцсетей иногда сбиваются после обновлений - полезно возвращаться и проверять.
+            </p>
+          </article>
+          <article class="card">
+            <h3>👨‍👩‍👧 Покажите близким</h3>
+            <p>
+              Раздел <a href="infographic.html">«Инфографика»</a> содержит наглядные памятки,
+              которые можно переслать родителям, друзьям или детям. Цифровая грамотность -
+              это командная работа.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Частые вопросы</h2>
+        <div class="cards-3">
+          <article class="card">
+            <h3>❓ Нужно ли регистрироваться на сайте?</h3>
+            <p>
+              Нет. Сайт полностью бесплатный и не требует регистрации.
+              Ваш прогресс в чек-листах сохраняется локально в вашем браузере.
+            </p>
+          </article>
+          <article class="card">
+            <h3>❓ Сколько времени займёт вся настройка?</h3>
+            <p>
+              В среднем 30–40 минут на одну соцсеть. Если проходить все три платформы
+              за один вечер - уложитесь в 2 часа.
+            </p>
+          </article>
+          <article class="card">
+            <h3>❓ Что делать, если интерфейс соцсети изменился?</h3>
+            <p>
+              Информация в инструкциях актуальна на 2026 год. Если что-то не совпадает -
+              ищите нужный пункт по ключевым словам: «Безопасность», «Приватность»,
+              «Активные сеансы», «Двухфакторная аутентификация».
+            </p>
+          </article>
+          <article class="card">
+            <h3>❓ Можно ли использовать сайт на уроке/паре?</h3>
+            <p>
+              Да, сайт создан как учебный проект и подходит для занятий по цифровой грамотности,
+              информатике или ОБЖ. Можно распечатать инфографику и раздать одноклассникам.
+            </p>
+          </article>
+          <article class="card">
+            <h3>❓ Что если я забуду свой облачный пароль в Telegram?</h3>
+            <p>
+              Обязательно сохраните <strong>резервные коды</strong> при настройке 2FA -
+              они единственное средство восстановить доступ. Подробнее - в разделе
+              <a href="telegram.html">«Защита Telegram»</a>.
+            </p>
+          </article>
+          <article class="card">
+            <h3>❓ Сайт собирает мои данные?</h3>
+            <p>
+              Нет. Сайт не использует аналитику, cookies и формы обратной связи.
+              Всё, что вы отмечаете в чек-листах, остаётся только в вашем браузере.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container center">
+        <h2>Готовы начать?</h2>
+        <p style="max-width: 700px; margin: 0 auto 28px; font-size: 1.1rem;">
+          Если вы уже ознакомились с этой инструкцией - переходите к основам безопасности
+          или сразу к настройке нужной соцсети.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="basics.html">📚 К основам безопасности</a>
+          <a class="btn btn-secondary" href="vk.html">💙 Настроить ВКонтакте</a>
+          <a class="btn btn-secondary" href="index.html">← На главную</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>О проекте</h4>
+        <p>
+          Учебный проект «Сайт-памятка по защите аккаунтов в социальных сетях».
+          2026 год.
+        </p>
+      </div>
+      <div>
+        <h4>Источники</h4>
+        <ul>
+          <li>Справочный центр ВКонтакте</li>
+          <li>Telegram FAQ</li>
+          <li>Справочный центр Одноклассников</li>
+          <li>Материалы «Лаборатории Касперского»</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <ul>
+          <li><a href="basics.html">Основы безопасности</a></li>
+          <li><a href="checklists.html">Чек-листы</a></li>
+          <li><a href="test.html">Тест знаний</a></li>
+          <li><a href="infographic.html">Инфографика</a></li>
+          <li><a href="glossary.html">Словарь терминов</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© 2026 «Памятка по безопасности в сети». Информация носит рекомендательный характер.</p>
+  </footer>
+
+  <a href="#" class="to-top" title="Наверх" aria-label="Прокрутить наверх">↑</a>
+
+</body>
+</html>

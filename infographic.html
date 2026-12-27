@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Инфографика — Кибер-памятка</title>
+  <meta name="description" content="Наглядные памятки по защите аккаунтов: как распознать фишинг, как работает 2FA, анатомия сильного пароля.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .poster-grid {
+      display: grid;
+      gap: 40px;
+      grid-template-columns: 1fr;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .poster {
+      background: #fff;
+      border: 3px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 40px 32px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .poster::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, var(--primary), var(--border-strong), var(--primary));
+    }
+    .poster-number {
+      display: inline-block;
+      background: var(--primary);
+      color: #000;
+      font-weight: 800;
+      font-size: .9rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-strong);
+    }
+    .poster h2 {
+      font-size: 1.6rem;
+      text-align: left;
+      margin: 0 0 8px;
+      padding-bottom: 0;
+    }
+    .poster h2::after { display: none; }
+    .poster-subtitle {
+      font-size: 1rem;
+      color: #000;
+      opacity: .7;
+      margin: 0 0 28px;
+      font-style: italic;
+    }
+    .poster-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 14px;
+    }
+    .poster-list li {
+      background: var(--bg-alt);
+      border-left: 4px solid var(--border-strong);
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: .98rem;
+      color: #000;
+      line-height: 1.5;
+    }
+    .poster-list li strong {
+      color: #db2777;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1.02rem;
+    }
+    .poster-list .emoji {
+      font-size: 1.3rem;
+      margin-right: 8px;
+    }
+    /* Специальные стили для разных плакатов */
+    .poster-phishing .poster-list li { border-left-color: #ef4444; background: #fef2f2; }
+    .poster-password .poster-list li { border-left-color: #22c55e; background: #f0fdf4; }
+    .poster-2fa .poster-list li { border-left-color: #3b82f6; background: #eff6ff; }
+    .poster-hack .poster-list li { border-left-color: #f59e0b; background: #fffbeb; }
+    .poster-hygiene .poster-list li { border-left-color: #a855f7; background: #faf5ff; }
+    
+    .poster-footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 2px dashed var(--border);
+      text-align: center;
+      font-size: .85rem;
+      color: #000;
+      opacity: .6;
+    }
+    .poster-footer a {
+      color: #db2777;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .download-hint {
+      background: var(--primary);
+      border: 2px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-top: 40px;
+      text-align: center;
+      color: #000;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .download-hint strong { color: #db2777; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">🌞 Памятка по безопасности в сети</a>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="burger">☰ Меню</label>
+
+      <nav class="nav">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="how-to.html">Как пользоваться</a></li>
+          <li><a href="basics.html">Основы</a></li>
+          <li><a href="vk.html">ВКонтакте</a></li>
+          <li><a href="telegram.html">Telegram</a></li>
+          <li><a href="ok.html">Одноклассники</a></li>
+          <li><a href="email-gosuslugi.html">Почта и Госуслуги</a></li>
+          <li><a href="checklists.html">Чек-листы</a></li>
+          <li><a href="test.html">Тест</a></li>
+          <li><a href="infographic.html" class="active">Инфографика</a></li>
+          <li><a href="glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+        <span class="hero-badge">🖼 Наглядные памятки</span>
+        <h1>Инфографика</h1>
+        <p class="lead">
+          5 готовых плакатов, которые объясняют сложные вещи простыми словами.
+          Сделайте скриншот любого плаката (Win+Shift+S на ПК, кнопка питания+громкость на телефоне)
+          и отправьте близким - пусть и они будут в безопасности.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Галерея памяток</h2>
+
+        <div class="poster-grid">
+
+          <article class="poster poster-phishing">
+            <span class="poster-number">Плакат 1 из 5</span>
+            <h2>🎣 Как распознать фишинг за 5 секунд</h2>
+            <p class="poster-subtitle">5 красных флагов поддельного сайта или сообщения</p>
+            <ul class="poster-list">
+              <li><span class="emoji">🔴</span><strong>Странный адрес сайта</strong>vk-login.ru вместо vk.com, опечатки в домене, лишние дефисы</li>
+              <li><span class="emoji">⏰</span><strong>Срочность и давление</strong>«Ваш аккаунт будет удалён через 24 часа!» - мошенники торопят, чтобы вы не подумали</li>
+              <li><span class="emoji">🔑</span><strong>Просят ввести пароль «для подтверждения»</strong>Настоящий сервис никогда не просит пароль повторно</li>
+              <li><span class="emoji">📞</span><strong>«Поддержка» просит код из СМС</strong>Сотрудники никогда не запрашивают коды - это всегда мошенники</li>
+              <li><span class="emoji">✍️</span><strong>Ошибки и странный стиль</strong>Опечатки, капс, восклицательные знаки, обращение «уважаемый пользователь»</li>
+            </ul>
+            <div class="poster-footer">
+              📌 Главное правило: если что-то кажется странным - <strong>не переходите по ссылке</strong>. Откройте сайт вручную.
+              <br>Источник: <a href="https://www.kaspersky.ru/resource-center/threats/phishing" target="_blank" rel="noopener">Лаборатория Касперского</a>
+            </div>
+          </article>
+
+          <article class="poster poster-password">
+            <span class="poster-number">Плакат 2 из 5</span>
+            <h2>🔑 Анатомия сильного пароля</h2>
+            <p class="poster-subtitle">Из чего состоит надёжный пароль и как его придумать</p>
+            <ul class="poster-list">
+              <li><span class="emoji">📏</span><strong>Длина от 12 символов</strong>Чем длиннее - тем сложнее подобрать. Фразы надёжнее слов</li>
+              <li><span class="emoji">🔤</span><strong>Буквы разного регистра</strong>Заглавные и строчные - A и a это разные символы</li>
+              <li><span class="emoji">🔢</span><strong>Цифры и знаки препинания</strong>Добавьте ! @ # $ % - это усложняет взлом в разы</li>
+              <li><span class="emoji">🚫</span><strong>Без личных данных</strong>Не используйте дату рождения, имя, номер телефона, кличку питомца</li>
+              <li><span class="emoji">🎲</span><strong>Уникальный для каждого сайта</strong>Один пароль = одна дверь. Если взломают один - остальные целы</li>
+              <li><span class="emoji">💡</span><strong>Пример хорошего пароля</strong>Кот_В_Шляпе_42! - длинный, запоминающийся, уникальный</li>
+            </ul>
+            <div class="poster-footer">
+              📌 Используйте менеджер паролей (встроен в браузер или Яндекс.Ключ) - не нужно запоминать всё вручную.
+            </div>
+          </article>
+
+          <article class="poster poster-2fa">
+            <span class="poster-number">Плакат 3 из 5</span>
+            <h2>🔐 Как работает двухфакторная аутентификация</h2>
+            <p class="poster-subtitle">Почему одного пароля недостаточно</p>
+            <ul class="poster-list">
+              <li><span class="emoji">1️⃣</span><strong>Шаг 1: Ввод пароля</strong>Вы вводите свой пароль как обычно</li>
+              <li><span class="emoji">2️⃣</span><strong>Шаг 2: Второй фактор</strong>Сервис запрашивает дополнительный код: из СМС, приложения-аутентификатора или облачный пароль</li>
+              <li><span class="emoji">3️⃣</span><strong>Шаг 3: Успешный вход</strong>Только после обоих шагов вы попадаете в аккаунт</li>
+              <li><span class="emoji">🛡</span><strong>Почему это важно</strong>Даже если мошенник узнает ваш пароль - без второго фактора он не войдёт</li>
+              <li><span class="emoji">📱</span><strong>Где включить</strong>Во всех соцсетях, почте и на Госуслугах. Настройка занимает 2 минуты</li>
+              <li><span class="emoji">💾</span><strong>Сохраните резервные коды</strong>Они единственное средство восстановить доступ, если потеряете телефон</li>
+            </ul>
+            <div class="poster-footer">
+              📌 2FA - это как второй замок на двери. Один взломать сложно, два - почти невозможно.
+            </div>
+          </article>
+
+          <article class="poster poster-hack">
+            <span class="poster-number">Плакат 4 из 5</span>
+            <h2>🚨 Что делать при взломе аккаунта</h2>
+            <p class="poster-subtitle">Пошаговый план действий за 10 минут</p>
+            <ul class="poster-list">
+              <li><span class="emoji">⚡</span><strong>Шаг 1. Смените пароль</strong>Через форму восстановления на официальном сайте. Немедленно!</li>
+              <li><span class="emoji">🔍</span><strong>Шаг 2. Завершите все сеансы</strong>В настройках безопасности нажмите «Выйти везде» - это выбросит мошенника</li>
+              <li><span class="emoji">🔐</span><strong>Шаг 3. Включите 2FA</strong>Если не был включён - это главное, что защитит от повторного взлома</li>
+              <li><span class="emoji">📧</span><strong>Шаг 4. Проверьте почту</strong>Мошенники часто настраивают автопересылку писем - удалите подозрительные правила</li>
+              <li><span class="emoji">📢</span><strong>Шаг 5. Предупредите друзей</strong>Напишите в других мессенджерах, что вас взломали - пусть не переходят по ссылкам от вашего имени</li>
+              <li><span class="emoji">📞</span><strong>Шаг 6. Напишите в поддержку</strong>Если не можете восстановить доступ - обратитесь в поддержку сервиса</li>
+            </ul>
+            <div class="poster-footer">
+              📌 Не паникуйте и действуйте быстро. Чем раньше закроете доступ - тем меньше ущерба.
+            </div>
+          </article>
+
+          <article class="poster poster-hygiene">
+            <span class="poster-number">Плакат 5 из 5</span>
+            <h2>🧼 Цифровая гигиена: 7 привычек безопасного пользователя</h2>
+            <p class="poster-subtitle">Что делать каждый день, неделю и месяц</p>
+            <ul class="poster-list">
+              <li><span class="emoji">📅</span><strong>Каждый день</strong>Не переходите по подозрительным ссылкам из писем и сообщений</li>
+              <li><span class="emoji">📅</span><strong>Каждый день</strong>Не сообщайте коды из СМС никому, даже «сотрудникам поддержки»</li>
+              <li><span class="emoji">📅</span><strong>Каждый день</strong>Проверяйте адрес сайта перед вводом пароля</li>
+              <li><span class="emoji">📆</span><strong>Раз в неделю</strong>Обновляйте приложения и браузер - в обновлениях закрывают уязвимости</li>
+              <li><span class="emoji">📆</span><strong>Раз в неделю</strong>Выходите из аккаунтов на чужих устройствах</li>
+              <li><span class="emoji">🗓</span><strong>Раз в месяц</strong>Проверяйте активные сеансы во всех соцсетях и почте</li>
+              <li><span class="emoji">🗓</span><strong>Раз в месяц</strong>Делайте резервные копии важных фото и документов</li>
+            </ul>
+            <div class="poster-footer">
+              📌 Цифровая гигиена - как чистка зубов. Разовая настройка не спасёт, нужны регулярные привычки.
+              <br>Больше советов: <a href="checklists.html">Интерактивные чек-листы →</a>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="download-hint">
+          💡 <strong>Как сохранить плакат:</strong> сделайте скриншот нужного блока (Win+Shift+S на ПК, кнопка питания+громкость на телефоне) и отправьте близким в мессенджере. Или распечатайте и повесьте над рабочим столом!
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container center">
+        <h2>Что дальше?</h2>
+        <p style="max-width: 700px; margin: 0 auto 28px; font-size: 1.1rem;">
+          Сохранили памятки? Отлично! Теперь расширьте словарный запас терминов
+          или проверьте свои знания в тесте.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="glossary.html">📖 К словарю терминов</a>
+          <a class="btn btn-secondary" href="test.html">📝 Пройти тест знаний</a>
+          <a class="btn btn-secondary" href="index.html">← На главную</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>О проекте</h4>
+        <p>Учебный проект «Сайт-памятка по защите аккаунтов в социальных сетях». 2026 год.</p>
+      </div>
+      <div>
+        <h4>Источники</h4>
+        <ul>
+          <li>Справочный центр ВКонтакте</li>
+          <li>Telegram FAQ</li>
+          <li>Справочный центр Одноклассников</li>
+          <li>Материалы «Лаборатории Касперского»</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <ul>
+          <li><a href="basics.html">Основы безопасности</a></li>
+          <li><a href="checklists.html">Чек-листы</a></li>
+          <li><a href="test.html">Тест знаний</a></li>
+          <li><a href="infographic.html">Инфографика</a></li>
+          <li><a href="glossary.html">Словарь терминов</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© 2026 «Памятка по безопасности в сети». Информация носит рекомендательный характер.</p>
+  </footer>
+
+  <a href="#" class="to-top" title="Наверх" aria-label="Прокрутить наверх">↑</a>
+
+</body>
+</html>

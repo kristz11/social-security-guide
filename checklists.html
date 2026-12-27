@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Интерактивные чек-листы — Кибер-памятка</title>
+  <meta name="description" content="Интерактивные чек-листы по защите аккаунтов ВКонтакте, Telegram, Одноклассников, почты и Госуслуг. Прогресс сохраняется автоматически.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .checklist-section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+    .checklist-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .checklist-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #000;
+      margin: 0;
+    }
+    .progress-wrap {
+      flex: 1;
+      min-width: 200px;
+      max-width: 400px;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: .9rem;
+      color: #000;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 14px;
+      background: var(--primary);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f5b8bc, #ef9aa4);
+      border-radius: 999px;
+      transition: width .3s ease;
+    }
+    .checklist-items {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--page);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }
+    .checklist-item:hover {
+      background: var(--primary);
+      border-color: var(--border-strong);
+    }
+    .checklist-item.done {
+      background: var(--primary);
+      border-color: var(--border-strong);
+    }
+    .checklist-item.done .item-text {
+      text-decoration: line-through;
+      opacity: .6;
+    }
+    .checklist-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: #db2777;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .item-text {
+      flex: 1;
+      color: #000;
+      font-size: .98rem;
+      line-height: 1.4;
+    }
+    .reset-btn {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: #000;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: .85rem;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .reset-btn:hover {
+      background: var(--primary);
+    }
+    .overall-progress {
+      background: var(--primary);
+      border: 2px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .overall-progress h3 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+    }
+    .overall-progress .progress-bar {
+      height: 20px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .overall-progress .progress-fill {
+      background: linear-gradient(90deg, #db2777, #f472b6);
+    }
+    .overall-percent {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #000;
+      margin-top: 10px;
+    }
+    .congrats {
+      display: none;
+      background: var(--primary);
+      border: 2px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 20px;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .congrats.show {
+      display: block;
+      animation: fadeUp .4s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">🌞 Памятка по безопасности в сети</a>
+
+      <input type="checkbox" id="menu-toggle" class="menu-toggle">
+      <label for="menu-toggle" class="burger">☰ Меню</label>
+
+      <nav class="nav">
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="how-to.html">Как пользоваться</a></li>
+          <li><a href="basics.html">Основы</a></li>
+          <li><a href="vk.html">ВКонтакте</a></li>
+          <li><a href="telegram.html">Telegram</a></li>
+          <li><a href="ok.html">Одноклассники</a></li>
+          <li><a href="email-gosuslugi.html">Почта и Госуслуги</a></li>
+          <li><a href="checklists.html" class="active">Чек-листы</a></li>
+          <li><a href="test.html">Тест</a></li>
+          <li><a href="infographic.html">Инфографика</a></li>
+          <li><a href="glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container">
+        <span class="hero-badge">✅ Интерактив</span>
+        <h1>Интерактивные чек-листы</h1>
+        <p class="lead">
+          Отмечайте выполненные пункты галочками - сайт автоматически сохранит
+          ваш прогресс. Даже если вы закроете вкладку и вернётесь завтра,
+          все отметки останутся на месте.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="overall-progress">
+          <h3>📊 Общий прогресс по всем платформам</h3>
+          <div class="progress-wrap" style="max-width: 600px; margin: 0 auto;">
+            <div class="progress-label">
+              <span>Выполнено</span>
+              <span id="overall-text">0 из 0</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="overall-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div class="overall-percent" id="overall-percent">0%</div>
+          <p style="margin: 12px 0 0; color: #000;">
+            Отмечайте пункты в чек-листах ниже - прогресс обновляется автоматически.
+          </p>
+        </div>
+
+        <div class="checklist-section" data-checklist="vk">
+          <div class="checklist-header">
+            <h2 class="checklist-title">💙 ВКонтакте</h2>
+            <button class="reset-btn" onclick="resetChecklist('vk')">Сбросить</button>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Прогресс</span>
+              <span class="progress-text">0 из 10</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+          <ul class="checklist-items">
+            <li class="checklist-item">
+              <input type="checkbox" id="vk-1">
+              <label class="item-text" for="vk-1">Включена двухфакторная аутентификация (2FA)</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="vk-2">
+              <label class="item-text" for="vk-2">Пароль надёжный (12+ символов, уникальный)</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="vk-3">
+              <label class="item-text" for="vk-3">Резервные коды 2FA сохранены в надёжном месте</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="vk-4">
+              <label class="item-text" for="vk-4">Проверены активные сеансы, незнакомые устройства завершены</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="vk-5">
+              <label class="item-text" for="vk-5">Включены уведомления о входах</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="vk-6">
+              <label class="item-text" for="vk-6">Приватность записей: «Только друзья»</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="vk-7">
+              <label class="item-text" for="vk-7">Скрыты номер телефона и дата рождения</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="vk-8">
+              <label class="item-text" for="vk-8">Личные сообщения ограничены (друзья/друзья друзей)</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="vk-9">
+              <label class="item-text" for="vk-9">Удалены неиспользуемые подключённые приложения</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="vk-10">
+              <label class="item-text" for="vk-10">Фотографии скрыты от посторонних</label>
+            </li>
+          </ul>
+          <div class="congrats">🎉 Отлично! Ваш ВКонтакте полностью защищён!</div>
+        </div>
+
+        <!-- ===== ЧЕК-ЛИСТ: TELEGRAM ===== -->
+        <div class="checklist-section" data-checklist="telegram">
+          <div class="checklist-header">
+            <h2 class="checklist-title">✈️ Telegram</h2>
+            <button class="reset-btn" onclick="resetChecklist('telegram')">Сбросить</button>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Прогресс</span>
+              <span class="progress-text">0 из 8</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+          <ul class="checklist-items">
+            <li class="checklist-item">
+              <input type="checkbox" id="tg-1">
+              <label class="item-text" for="tg-1">Включён облачный пароль (двухэтапная аутентификация)</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="tg-2">
+              <label class="item-text" for="tg-2">Резервные коды и email для восстановления сохранены</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="tg-3">
+              <label class="item-text" for="tg-3">Номер телефона скрыт («Никто»)</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="tg-4">
+              <label class="item-text" for="tg-4">Запрещена пересылка номера при пересылке сообщений</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="tg-5">
+              <label class="item-text" for="tg-5">Звонки и добавление в группы ограничены контактами</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="tg-6">
+              <label class="item-text" for="tg-6">Время последнего посещения скрыто</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="tg-7">
+              <label class="item-text" for="tg-7">Включена код-блокировка приложения (Face ID / отпечаток)</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="tg-8">
+              <label class="item-text" for="tg-8">Проверены активные устройства и веб-сессии</label>
+            </li>
+          </ul>
+          <div class="congrats">🎉 Отлично! Ваш Telegram полностью защищён!</div>
+        </div>
+
+        <!-- ===== ЧЕК-ЛИСТ: ОДНОКЛАССНИКИ ===== -->
+        <div class="checklist-section" data-checklist="ok">
+          <div class="checklist-header">
+            <h2 class="checklist-title">🟠 Одноклассники</h2>
+            <button class="reset-btn" onclick="resetChecklist('ok')">Сбросить</button>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Прогресс</span>
+              <span class="progress-text">0 из 9</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+          <ul class="checklist-items">
+            <li class="checklist-item">
+              <input type="checkbox" id="ok-1">
+              <label class="item-text" for="ok-1">Включено подтверждение входа по СМС</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="ok-2">
+              <label class="item-text" for="ok-2">Пароль надёжный и уникальный (не как от почты)</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="ok-3">
+              <label class="item-text" for="ok-3">Приватность профиля: «Только друзья»</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="ok-4">
+              <label class="item-text" for="ok-4">Номер телефона скрыт от посторонних</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="ok-5">
+              <label class="item-text" for="ok-5">Фотографии видны только друзьям</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="ok-6">
+              <label class="item-text" for="ok-6">Список друзей и подарки скрыты</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="ok-7">
+              <label class="item-text" for="ok-7">Проверена история входов, незнакомые устройства завершены</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="ok-8">
+              <label class="item-text" for="ok-8">Удалены неиспользуемые приложения</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="ok-9">
+              <label class="item-text" for="ok-9">Включены уведомления о подозрительной активности</label>
+            </li>
+          </ul>
+          <div class="congrats">🎉 Отлично! Ваши Одноклассники полностью защищены!</div>
+        </div>
+
+        <!-- ===== ЧЕК-ЛИСТ: ПОЧТА И ГОСУСЛУГИ ===== -->
+        <div class="checklist-section" data-checklist="email">
+          <div class="checklist-header">
+            <h2 class="checklist-title">📮 Почта и Госуслуги</h2>
+            <button class="reset-btn" onclick="resetChecklist('email')">Сбросить</button>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Прогресс</span>
+              <span class="progress-text">0 из 12</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+          <ul class="checklist-items">
+            <li class="checklist-item">
+              <input type="checkbox" id="em-1">
+              <label class="item-text" for="em-1">На почте включена двухфакторная аутентификация</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="em-2">
+              <label class="item-text" for="em-2">Пароль от почты надёжный и уникальный</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="em-3">
+              <label class="item-text" for="em-3">Проверены активные сеансы почты</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="em-4">
+              <label class="item-text" for="em-4">Указаны резервные email и телефон</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="em-5">
+              <label class="item-text" for="em-5">Проверены правила фильтрации (нет автопересылки)</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="em-6">
+              <label class="item-text" for="em-6">Отключён доступ у ненадёжных приложений</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="em-7">
+              <label class="item-text" for="em-7">Учётная запись Госуслуг - подтверждённая</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="em-8">
+              <label class="item-text" for="em-8">На Госуслугах включена двухфакторная аутентификация</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="em-9">
+              <label class="item-text" for="em-9">Настроен биометрический вход (отпечаток / Face ID)</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="em-10">
+              <label class="item-text" for="em-10">Проверена история входов Госуслуг</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="em-11">
+              <label class="item-text" for="em-11">Включены уведомления о действиях на Госуслугах</label>
+            </li>
+            <li class="checklist-item">
+              <input type="checkbox" id="em-12">
+              <label class="item-text" for="em-12">Проверены и отозваны лишние согласия и доверенности</label>
+            </li>
+          </ul>
+          <div class="congrats">🎉 Отлично! Ваши почта и Госуслуги полностью защищены!</div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container center">
+        <h2>Отличная работа!</h2>
+        <p style="max-width: 700px; margin: 0 auto 28px; font-size: 1.1rem;">
+          Вы отметили все важные пункты. Теперь закрепите результат -
+          пройдите тест знаний и убедитесь, что всё усвоено.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="test.html">📝 Пройти тест знаний</a>
+          <a class="btn btn-secondary" href="infographic.html">🖼 Посмотреть инфографику</a>
+          <a class="btn btn-secondary" href="index.html">← На главную</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== ПОДВАЛ ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>О проекте</h4>
+        <p>
+          Учебный проект «Сайт-памятка по защите аккаунтов в социальных сетях».
+          2026 год.
+        </p>
+      </div>
+      <div>
+        <h4>Источники</h4>
+        <ul>
+          <li>Справочный центр ВКонтакте</li>
+          <li>Telegram FAQ</li>
+          <li>Справочный центр Одноклассников</li>
+          <li>Материалы «Лаборатории Касперского»</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <ul>
+          <li><a href="basics.html">Основы безопасности</a></li>
+          <li><a href="checklists.html">Чек-листы</a></li>
+          <li><a href="test.html">Тест знаний</a></li>
+          <li><a href="infographic.html">Инфографика</a></li>
+          <li><a href="glossary.html">Словарь терминов</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© 2026 «Памятка по безопасности в сети». Информация носит рекомендательный характер.</p>
+  </footer>
+
+  <!-- ===== КНОПКА «НАВЕРХ» ===== -->
+  <a href="#" class="to-top" title="Наверх" aria-label="Прокрутить наверх">↑</a>
+
+  <!-- ===== JAVASCRIPT: СОХРАНЕНИЕ ПРОГРЕССА ===== -->
+  <script>
+    // Ключ для localStorage
+    const STORAGE_KEY = 'cyber-pamyatka-checklists';
+
+    // Загрузка сохранённого прогресса
+    function loadProgress() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return {};
+      try {
+        return JSON.parse(saved);
+      } catch (e) {
+        return {};
+      }
+    }
+
+    // Сохранение прогресса
+    function saveProgress(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    // Обновление прогресс-бара одного чек-листа
+    function updateChecklistProgress(checklistId) {
+      const section = document.querySelector(`[data-checklist="${checklistId}"]`);
+      if (!section) return;
+
+      const checkboxes = section.querySelectorAll('input[type="checkbox"]');
+      const total = checkboxes.length;
+      let checked = 0;
+
+      checkboxes.forEach(cb => {
+        if (cb.checked) {
+          checked++;
+          cb.closest('.checklist-item').classList.add('done');
+        } else {
+          cb.closest('.checklist-item').classList.remove('done');
+        }
+      });
+
+      const percent = Math.round((checked / total) * 100);
+      const fill = section.querySelector('.progress-fill');
+      const text = section.querySelector('.progress-text');
+      const congrats = section.querySelector('.congrats');
+
+      if (fill) fill.style.width = percent + '%';
+      if (text) text.textContent = `${checked} из ${total}`;
+
+      // Показываем поздравление при 100%
+      if (congrats) {
+        if (percent === 100) {
+          congrats.classList.add('show');
+        } else {
+          congrats.classList.remove('show');
+        }
+      }
+
+      return { total, checked };
+    }
+
+    // Обновление общего прогресса
+    function updateOverallProgress() {
+      const sections = document.querySelectorAll('[data-checklist]');
+      let totalAll = 0;
+      let checkedAll = 0;
+
+      sections.forEach(section => {
+        const id = section.dataset.checklist;
+        const stats = updateChecklistProgress(id);
+        if (stats) {
+          totalAll += stats.total;
+          checkedAll += stats.checked;
+        }
+      });
+
+      const percent = totalAll > 0 ? Math.round((checkedAll / totalAll) * 100) : 0;
+      const fill = document.getElementById('overall-fill');
+      const text = document.getElementById('overall-text');
+      const percentEl = document.getElementById('overall-percent');
+
+      if (fill) fill.style.width = percent + '%';
+      if (text) text.textContent = `${checkedAll} из ${totalAll}`;
+      if (percentEl) percentEl.textContent = percent + '%';
+    }
+
+    // Сброс одного чек-листа
+    function resetChecklist(checklistId) {
+      if (!confirm('Сбросить все отметки в этом чек-листе?')) return;
+
+      const section = document.querySelector(`[data-checklist="${checklistId}"]`);
+      if (!section) return;
+
+      const checkboxes = section.querySelectorAll('input[type="checkbox"]');
+      checkboxes.forEach(cb => {
+        cb.checked = false;
+      });
+
+      const progress = loadProgress();
+      delete progress[checklistId];
+      saveProgress(progress);
+
+      updateOverallProgress();
+    }
+
+    // Обработчик клика по чекбоксу
+    document.addEventListener('change', function(e) {
+      if (e.target.type !== 'checkbox') return;
+
+      const section = e.target.closest('[data-checklist]');
+      if (!section) return;
+
+      const checklistId = section.dataset.checklist;
+      const progress = loadProgress();
+
+      if (!progress[checklistId]) {
+        progress[checklistId] = {};
+      }
+
+      progress[checklistId][e.target.id] = e.target.checked;
+      saveProgress(progress);
+
+      updateOverallProgress();
+    });
+
+    // Инициализация при загрузке страницы
+    document.addEventListener('DOMContentLoaded', function() {
+      const progress = loadProgress();
+
+      // Восстанавливаем состояние чекбоксов
+      Object.keys(progress).forEach(checklistId => {
+        const section = document.querySelector(`[data-checklist="${checklistId}"]`);
+        if (!section) return;
+
+        Object.keys(progress[checklistId]).forEach(itemId => {
+          const cb = document.getElementById(itemId);
+          if (cb) {
+            cb.checked = progress[checklistId][itemId];
+          }
+        });
+      });
+
+      // Обновляем все прогресс-бары
+      updateOverallProgress();
+    });
+  </script>
+
+</body>
+</html>
